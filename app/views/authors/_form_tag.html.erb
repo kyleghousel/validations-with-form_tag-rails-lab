@@ -1,0 +1,41 @@
+<%= form_tag url, method: method do %>
+  <% if @author.errors.any? %>
+  <div id="error_explanation">
+    <h2>There were some errors:</h2>
+    <ul>
+      <% @author.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+  <div>
+    <%= label_tag :name, "Name" %><br>
+    <% if author.errors[:name].any? %>
+      <div class="field_with_errors"><%= text_field_tag :name, author.name %></div>
+    <% else %>
+      <%= text_field_tag :name, author.name %>
+    <% end %>
+  </div>
+
+  <div>
+    <%= label_tag :email, "Email" %><br>
+    <% if author.errors[:email].any? %>
+      <div class="field_with_errors"><%= text_field_tag :email, author.email %></div>
+    <% else %>
+      <%= text_field_tag :email, author.email %>
+    <% end %>
+  </div>
+
+  <div>
+    <%= label_tag :phone_number, "Phone Number" %><br>
+    <% if author.errors[:phone_number].any? %>
+      <div class="field_with_errors"><%= text_field_tag :phone_number, author.phone_number %></div>
+    <% else %>
+      <%= text_field_tag :phone_number, author.phone_number %>
+    <% end %>
+  </div>
+
+  <%= submit_tag submit_label %>
+<% end %>
